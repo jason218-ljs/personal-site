@@ -5,7 +5,7 @@ bio:
 
     我走"算法设计 + 工程实现"双线：一方面系统修读数据结构与算法、计算机系统基础、离散数学、机器学习、数据库等计算机核心课程；另一方面习惯把成果工程化——写测试、配 CI、设架构红线。课外我沿"机器学习 → 深度学习 → 强化学习 → LLM 原理"这条数学主线系统自学，并持续用 LeetCode 保持算法手感。
 
-    2026 年暑期，我在星环科技（Transwarp）的 AI-Native 组合投资实训营（校企合作实习项目）担任量化研究员，在 5 人投资决策委员会中持风险一票否决权：主导开发多因子选股回测系统 AlphaForge 与事件驱动回测引擎，主导设计"工程 / 数据 / 认知"三大飞轮自进化系统，并参与人机边界协议（HABP）下 LLM Agent 输出边界的设计——以"数据溯源—假设识别—逻辑反向推演"三重质疑机制约束智能体行为。同时作为第三发明人参与一项面向大语言模型智能体可信控制的国家发明专利申请（申请中）。
+    2026 年暑期，我在星环科技（Transwarp）的 AI-Native 组合投资实训营（校企合作实习项目）担任量化研究员，在 5 人投资决策委员会中持风险一票否决权：主导开发多因子选股回测系统 AlphaForge 与事件驱动回测引擎，主导设计"工程 / 数据 / 认知"三大飞轮自进化系统，并参与人机边界协议（HABP）下 LLM Agent 输出边界的设计——以"数据溯源—假设识别—逻辑反向推演"三重质疑机制约束智能体行为。同时作为第三发明人参与一项面向大语言模型智能体可信控制的国家发明专利申请（已提交申请）。
 
     2026 年 9 月，我作为队长兼编程手参加全国大学生数学建模竞赛 B 题"无线电干扰源的快速自动定位与清除"，获江苏赛区一等奖：团队以覆盖保证定理把"100% 清除"这一概率目标转化为可独立证明的几何覆盖问题，我负责保证型测站构型与融合式在线路径规划的实现，以及四问全部求解代码（共 7,131 行）。问题四在 120 局随机工况下平均 542.9 s/源，仅高出理论下界 13%。此前我参加毓琇书院"青年科学家成长营"早期科研训练，担任社交媒体投资者情绪研究的小组爬虫开发主力；课外参与以南大前身国立中央大学抗战西迁为题材的 AI 纪录片制作，运用 Seedance 2.0 完成约 330 条 AI 视频的提示词工程、生成与剪辑。
 
@@ -15,7 +15,7 @@ bio:
 
     I work along two lines — algorithm design and engineering implementation. On one side I take core computer science courses: Data Structures & Algorithms, Computer Systems Fundamentals, Discrete Mathematics, Machine Learning and Databases. On the other I like to make results production-grade: writing tests, wiring up CI, and setting architectural guardrails. Outside coursework I study the mathematical backbone of modern AI in a deliberate sequence — machine learning, deep learning, reinforcement learning, then the principles of LLMs — and keep my algorithmic edge sharp with LeetCode.
 
-    In summer 2026 I worked as a quantitative researcher in Transwarp Technology's AI-Native Portfolio Program (a university–industry internship), holding a risk veto on a five-person investment committee. There I led development of AlphaForge (a multi-factor stock-screening and backtesting system) and an event-driven backtesting engine, led the design of a three-flywheel self-evolution system, and contributed to a Human-AI Boundary Protocol (HABP) that constrains LLM-agent output through a triple-challenge mechanism — data provenance, assumption identification, and reverse logical deduction. I am also a third inventor on a pending national patent covering trustworthy uncertainty constraints for LLM-based agents.
+    In summer 2026 I worked as a quantitative researcher in Transwarp Technology's AI-Native Portfolio Program (a university–industry internship), holding a risk veto on a five-person investment committee. There I led development of AlphaForge (a multi-factor stock-screening and backtesting system) and an event-driven backtesting engine, led the design of a three-flywheel self-evolution system, and contributed to a Human-AI Boundary Protocol (HABP) that constrains LLM-agent output through a triple-challenge mechanism — data provenance, assumption identification, and reverse logical deduction. I am also a third inventor on a filed national patent covering trustworthy uncertainty constraints for LLM-based agents.
 
     In September 2026 I competed as team captain and programmer in Problem B of the China Undergraduate Mathematical Contest in Modeling — "rapid automatic localization and clearance of radio interference sources". winning a First Prize in the Jiangsu Division. The team used a coverage-guarantee theorem to turn the probabilistic target of 100% clearance into an independently provable geometric coverage problem; I implemented the guaranteed station layout and fused online path planning, and wrote all the solver code for the four sub-problems (7,131 lines); in Problem 4 the strategy averaged 542.9 s/source across 120 randomized runs, only 13% above the theoretical lower bound. Earlier I joined Yuxiu College's early-research training programme as lead crawler developer on a social-media investor-sentiment study, and worked on an AI-generated documentary about the wartime relocation of National Central University (Nanjing University's predecessor) — roughly 330 Seedance 2.0 clips from prompt engineering to final edit.
 
@@ -40,7 +40,7 @@ capabilities:
     tags: ["LLM Agent 应用与编排", "人机边界协议（HABP）", "提示词工程", "三重质疑机制", "智能体不确定性约束"]
     evidence:
       zh: "星环科技 AI-Native 项目（HABP 与 Buffett-Value-Agent）· 发明专利第三发明人"
-      en: "Transwarp AI-Native program (HABP and Buffett-Value-Agent) · 3rd inventor on a pending patent"
+      en: "Transwarp AI-Native program (HABP and Buffett-Value-Agent) · 3rd inventor on a filed patent"
   - area:
       zh: "工程规范与可维护性"
       en: "Engineering Rigor & Maintainability"
@@ -150,11 +150,11 @@ awards:
       en: "2026 CUMCM Problem B · First Prize, Jiangsu Division · Team Captain / Programmer"
     year: 2026
     description:
-      zh: "B 题“无线电干扰源的快速自动定位与清除”：覆盖保证定理 + 保证型测站构型 + 融合式在线路径规划；四问全部建模与代码 7,131 行，问题四平均 542.9 s/源、仅高于理论下界 13%（赛果待公布）"
-      en: "Problem B: rapid localization and clearance of radio interference sources — coverage-guarantee theorem, guaranteed station layout and fused online path planning. All four sub-problems modeled and coded (7,131 lines); Problem 4 averaged 542.9 s/source, 13% above the theoretical lower bound (results pending)"
+      zh: "B 题“无线电干扰源的快速自动定位与清除”：覆盖保证定理 + 保证型测站构型 + 融合式在线路径规划；四问全部建模与代码 7,131 行，问题四平均 542.9 s/源、仅高于理论下界 13%"
+      en: "Problem B: rapid localization and clearance of radio interference sources — coverage-guarantee theorem, guaranteed station layout and fused online path planning. All four sub-problems modeled and coded (7,131 lines); Problem 4 averaged 542.9 s/source, 13% above the theoretical lower bound"
   - title:
-      zh: "发明专利《一种智能体不确定性可信约束的方法与系统》（申请中）"
-      en: "Invention Patent (pending): Method and System for Trustworthy Uncertainty Constraint of AI Agents"
+      zh: "发明专利《一种智能体不确定性可信约束的方法与系统》（已提交申请）"
+      en: "Invention Patent (filed): Method and System for Trustworthy Uncertainty Constraint of AI Agents"
     year: 2026
     description:
       zh: "第三发明人；面向大语言模型智能体的可信控制技术，约束多步骤执行中的行为、语义与溯源不确定性"

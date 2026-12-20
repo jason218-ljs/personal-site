@@ -1,14 +1,22 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { Locale } from '@/content/config/i18n';
-import { cn } from '@/lib/utils';
-import { Section } from '@/components/ui/Section';
+import { siteConfig } from '@/content/config/site';
 import { Container } from '@/components/ui/Container';
-import { Card, CardContent } from '@/components/ui/Card';
-import { Button } from '@/components/ui/Button';
-import { Mail, MapPin, Building2, Globe, Clock, Send, GraduationCap, GitBranch, User, MessageSquare } from 'lucide-react';
-import { Icon } from '@/components/ui/Icon';
+import { GithubIcon } from '@/components/ui/GithubIcon';
+import {
+  ArrowUpRight,
+  Building2,
+  Check,
+  Clock,
+  Copy,
+  Globe,
+  Mail,
+  MapPin,
+  Send,
+} from 'lucide-react';
 
 interface ContactPageContentProps {
   locale: Locale;
@@ -28,60 +36,69 @@ interface ContactPageContentProps {
 
 const texts = {
   zh: {
-    contactInfo: '联系信息',
+    eyebrow: 'Contact / 联系',
+    title: '联系方式',
+    subtitle: '欢迎通过邮件联系我，通常在 48 小时内回复。',
     email: '电子邮箱',
     office: '办公室',
     address: '地址',
     availability: '联系时间',
     socialLinks: '社交链接',
     sendEmail: '发送邮件',
-    viewMap: '查看地图',
     copyEmail: '复制邮箱',
     copied: '已复制',
+    viewMap: '查看地图',
+    noteTitle: '更多',
+    noteBody: '也可以直接下载简历 PDF，或浏览项目经历。',
+    cv: '下载简历',
+    projects: '查看项目',
   },
   en: {
-    contactInfo: 'Contact Information',
+    eyebrow: 'Contact',
+    title: 'Contact',
+    subtitle: 'Feel free to reach out by email — I usually reply within 48 hours.',
     email: 'Email',
     office: 'Office',
     address: 'Address',
     availability: 'Availability',
     socialLinks: 'Social Links',
-    sendEmail: 'Send Email',
-    viewMap: 'View Map',
-    copyEmail: 'Copy Email',
-    copied: 'Copied!',
+    sendEmail: 'Send email',
+    copyEmail: 'Copy email',
+    copied: 'Copied',
+    viewMap: 'View map',
+    noteTitle: 'More',
+    noteBody: 'You can also download the CV PDF or browse the project archive.',
+    cv: 'Download CV',
+    projects: 'View projects',
   },
-};
-
-const iconMap: Record<string, React.ElementType> = {
-  Mail,
-  GraduationCap,
-  GitBranch,
-  User,
-  MessageSquare,
 };
 
 export function ContactPageContent({ locale, contact }: ContactPageContentProps) {
   const t = texts[locale];
   const [copied, setCopied] = useState(false);
 
-  const copyToClipboard = (text: string) => {
-    navigator.clipboard.writeText(text);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const copyToClipboard = async (text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // clipboard unavailable — ignore
+    }
   };
 
   if (!contact) {
     return (
       <div className="min-h-screen">
-        <section className="py-16 sm:py-24 bg-muted/30 border-b">
+        <section className="border-b border-border/70">
           <Container size="xl">
-            <div className="text-center">
-              <h1 className="mb-4 text-4xl font-bold tracking-tight sm:text-5xl">
-                {locale === 'zh' ? '联系方式' : 'Contact'}
+            <div className="py-14 sm:py-16">
+              <p className="eyebrow">{t.eyebrow}</p>
+              <h1 className="mt-3 font-serif text-[2rem] font-semibold tracking-wide sm:text-[2.4rem]">
+                {t.title}
               </h1>
-              <p className="text-lg text-muted-foreground">
-                {locale === 'zh' ? '联系信息暂未配置' : 'Contact information not configured'}
+              <p className="mt-3 text-[0.95rem] text-muted-foreground">
+                {locale === 'zh' ? '联系信息暂未配置。' : 'Contact information not configured.'}
               </p>
             </div>
           </Container>
@@ -90,157 +107,137 @@ export function ContactPageContent({ locale, contact }: ContactPageContentProps)
     );
   }
 
+  const infoRows = [
+    { label: t.office, icon: Building2, value: contact.office[locale] },
+    { label: t.address, icon: MapPin, value: contact.address[locale] },
+    { label: t.availability, icon: Clock, value: contact.availability[locale] },
+  ];
+
   return (
     <div className="min-h-screen">
-      {/* Header */}
-      <section className="py-16 sm:py-24 bg-muted/30 border-b">
+      {/* Page header */}
+      <section className="border-b border-border/70">
         <Container size="xl">
-          <div className="text-center max-w-3xl mx-auto">
-            <h1 className="mb-4 text-4xl font-bold tracking-tight sm:text-5xl">
-              {locale === 'zh' ? '联系方式' : 'Contact'}
+          <div className="py-14 sm:py-16">
+            <p className="eyebrow">{t.eyebrow}</p>
+            <h1 className="mt-3 font-serif text-[2rem] font-semibold tracking-wide sm:text-[2.4rem]">
+              {t.title}
             </h1>
-            <p className="text-lg text-muted-foreground">
-              {locale === 'zh' 
-                ? '欢迎通过邮件联系我，通常在 48 小时内回复'
-                : 'Feel free to reach out via email, usually reply within 48 hours'
-              }
+            <p className="mt-3 max-w-[560px] text-[0.95rem] leading-relaxed text-muted-foreground">
+              {t.subtitle}
             </p>
           </div>
         </Container>
       </section>
 
-      {/* Contact Info & Social Links */}
-      <section className="py-12">
+      <section className="py-12 sm:py-16">
         <Container size="xl">
-          <div className="grid gap-12 lg:grid-cols-2">
-            {/* Contact Info */}
-            <div className="space-y-8">
-              <h2 className="text-2xl font-bold accent-line">{t.contactInfo}</h2>
-              
-              <Card>
-                <CardContent className="pt-6 space-y-6">
-                  <div className="flex items-start gap-4">
-                    <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
-                      <Icon icon={Mail} className="h-6 w-6 text-primary" />
-                    </div>
-                    <div>
-                      <h3 className="font-medium">{t.email}</h3>
-                      <div className="mt-2 flex items-center gap-3">
-                        <a 
-                          href={`mailto:${contact.email}`} 
-                          className="text-primary hover:underline font-mono"
-                        >
-                          {contact.email}
-                        </a>
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => copyToClipboard(contact.email)}
-                          className="gap-1"
-                        >
-                          <Icon icon={copied ? Send : Mail} className="h-3 w-3" />
-                          {copied ? t.copied : t.copyEmail}
-                        </Button>
-                        <Button variant="outline" size="sm" className="gap-1" onClick={() => window.open(`mailto:${contact.email}`, '_blank')}>
-                          <Icon icon={Send} className="h-3 w-3" />
-                          {t.sendEmail}
-                        </Button>
-                      </div>
-                    </div>
-                  </div>
+          <div className="grid gap-14 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-20">
+            {/* Left: email + info */}
+            <div>
+              <p className="eyebrow text-[0.62rem]">{t.email}</p>
+              <a
+                href={`mailto:${contact.email}`}
+                className="mt-4 inline-block break-all font-serif text-[1.45rem] font-semibold leading-snug text-primary underline decoration-primary/25 underline-offset-[6px] transition-colors hover:decoration-primary sm:text-[1.9rem]"
+              >
+                {contact.email}
+              </a>
 
-                  <div className="flex items-start gap-4">
-                    <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
-                      <Icon icon={Building2} className="h-6 w-6 text-primary" />
-                    </div>
-                    <div>
-                      <h3 className="font-medium">{t.office}</h3>
-                      <p className="mt-1 text-muted-foreground">{contact.office[locale]}</p>
-                    </div>
-                  </div>
+              <div className="mt-6 flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => copyToClipboard(contact.email)}
+                  className="inline-flex h-9 items-center gap-2 rounded-full border border-border px-4 text-[0.82rem] text-foreground transition-colors hover:border-primary hover:text-primary"
+                >
+                  {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                  {copied ? t.copied : t.copyEmail}
+                </button>
+                <a
+                  href={`mailto:${contact.email}?subject=${encodeURIComponent(
+                    locale === 'zh' ? '来自个人主页的消息' : 'Message from personal website'
+                  )}`}
+                  className="inline-flex h-9 items-center gap-2 rounded-full bg-primary px-4 text-[0.82rem] font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+                >
+                  <Send className="h-3.5 w-3.5" />
+                  {t.sendEmail}
+                </a>
+              </div>
 
-                  <div className="flex items-start gap-4">
-                    <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
-                      <Icon icon={MapPin} className="h-6 w-6 text-primary" />
-                    </div>
-                    <div>
-                      <h3 className="font-medium">{t.address}</h3>
-                      <p className="mt-1 text-muted-foreground whitespace-pre-line">{contact.address[locale]}</p>
-                      {contact.mapUrl && (
-                        <Button variant="ghost" size="sm" className="mt-2 gap-1" onClick={() => window.open(contact.mapUrl!, '_blank')}>
-                          <Icon icon={Globe} className="h-3 w-3" />
+              <dl className="mt-12 border-t border-border">
+                {infoRows.map(row => (
+                  <div
+                    key={row.label}
+                    className="grid gap-1.5 border-b border-border/70 py-5 sm:grid-cols-[8rem_1fr] sm:gap-8"
+                  >
+                    <dt className="eyebrow flex items-center gap-2 pt-0.5 text-[0.62rem]">
+                      <row.icon className="h-3.5 w-3.5" />
+                      {row.label}
+                    </dt>
+                    <dd className="whitespace-pre-line text-[0.92rem] leading-[1.85] text-foreground/85">
+                      {row.value}
+                      {row.label === t.address && contact.mapUrl && (
+                        <a
+                          href={contact.mapUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="ml-3 inline-flex items-center gap-1 text-[0.8rem] text-primary hover:underline"
+                        >
+                          <Globe className="h-3 w-3" />
                           {t.viewMap}
-                        </Button>
+                        </a>
                       )}
-                    </div>
+                    </dd>
                   </div>
-
-                  <div className="flex items-start gap-4">
-                    <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
-                      <Icon icon={Clock} className="h-6 w-6 text-primary" />
-                    </div>
-                    <div>
-                      <h3 className="font-medium">{t.availability}</h3>
-                      <p className="mt-1 text-muted-foreground">{contact.availability[locale]}</p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
+                ))}
+              </dl>
             </div>
 
-            {/* Social Links */}
-            <div className="space-y-8">
-              <h2 className="text-2xl font-bold accent-line">{t.socialLinks}</h2>
-              
-              <div className="space-y-4">
+            {/* Right: social + note */}
+            <aside>
+              <p className="eyebrow text-[0.62rem]">{t.socialLinks}</p>
+              <div className="mt-4 border-t border-border">
                 {contact.social.map((social, index) => {
-                  const IconComponent = iconMap[social.icon] || Globe;
+                  const isMail = social.url.startsWith('mailto:');
+                  const isGithub = social.url.includes('github.com');
                   return (
-                    <Card key={index} className="group transition-all hover:shadow-md hover:border-primary/50">
-                      <CardContent className="p-4">
-                        <Button
-                          variant="ghost"
-                          className="w-full justify-start gap-4"
-                          onClick={() => window.open(social.url, '_blank')}
-                        >
-                          <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
-                            <IconComponent className="h-5 w-5 text-primary" />
-                          </div>
-                          <span className="font-medium">{social.label[locale]}</span>
-                          <Icon icon={Globe} className="ml-auto h-4 w-4 text-muted-foreground" />
-                        </Button>
-                      </CardContent>
-                    </Card>
+                    <a
+                      key={index}
+                      href={social.url}
+                      {...(isMail ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
+                      className="group flex items-center justify-between border-b border-border/70 py-4 text-[0.92rem] text-foreground transition-colors hover:text-primary"
+                    >
+                      <span className="flex items-center gap-3">
+                        {isGithub ? (
+                          <GithubIcon className="h-4 w-4 text-muted-foreground" />
+                        ) : isMail ? (
+                          <Mail className="h-4 w-4 text-muted-foreground" />
+                        ) : (
+                          <Globe className="h-4 w-4 text-muted-foreground" />
+                        )}
+                        {social.label[locale]}
+                      </span>
+                      <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    </a>
                   );
                 })}
               </div>
-            </div>
-          </div>
-        </Container>
-      </section>
 
-      {/* Contact Form Placeholder */}
-      <section className="py-12 bg-muted/30 border-y">
-        <Container size="lg">
-          <Card>
-            <CardContent className="pt-6">
-              <h2 className="mb-4 text-2xl font-bold text-center">
-                {locale === 'zh' ? '发送消息' : 'Send a Message'}
-              </h2>
-              <p className="mb-6 text-center text-muted-foreground">
-                {locale === 'zh'
-                  ? '联系表单功能开发中，请直接发送邮件至上方邮箱地址。'
-                  : 'Contact form under development. Please send email directly to the address above.'
-                }
-              </p>
-              <div className="text-center">
-                <Button size="lg" className="gap-2" onClick={() => window.open(`mailto:${contact.email}?subject=${encodeURIComponent(locale === 'zh' ? '来自个人主页的消息' : 'Message from Personal Website')}`, '_blank')}>
-                  <Icon icon={Send} className="h-4 w-4" />
-                  {t.sendEmail}
-                </Button>
+              <div className="mt-10 rounded-xl border border-border bg-card p-5">
+                <p className="eyebrow text-[0.6rem]">{t.noteTitle}</p>
+                <p className="mt-2.5 text-[0.85rem] leading-relaxed text-muted-foreground">{t.noteBody}</p>
+                <div className="mt-4 flex flex-col items-start gap-2">
+                  <a href={siteConfig.cvPdf[locale]} target="_blank" rel="noopener noreferrer" className="link-arrow">
+                    {t.cv}
+                    <ArrowUpRight className="h-3 w-3" />
+                  </a>
+                  <Link href={`/${locale}/projects`} className="link-arrow">
+                    {t.projects}
+                    <ArrowUpRight className="h-3 w-3" />
+                  </Link>
+                </div>
               </div>
-            </CardContent>
-          </Card>
+            </aside>
+          </div>
         </Container>
       </section>
     </div>

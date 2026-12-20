@@ -10,9 +10,9 @@ interface SectionProps extends HTMLAttributes<HTMLElement> {
 const Section = forwardRef<HTMLElement, SectionProps>(
   ({ className, variant = 'default', children, ...props }, ref) => {
     const variants = {
-      default: 'py-16 sm:py-24',
-      muted: 'py-16 sm:py-24 bg-muted/30',
-      bordered: 'py-16 sm:py-24 border-y border-border',
+      default: 'py-12 sm:py-16',
+      muted: 'py-12 sm:py-16',
+      bordered: 'border-t border-border/70 py-12 sm:py-16',
     };
 
     return (
@@ -33,18 +33,26 @@ interface SectionHeaderProps extends HTMLAttributes<HTMLDivElement> {
   title: string;
   description?: string;
   action?: React.ReactNode;
+  index?: string;
 }
 
 const SectionHeader = forwardRef<HTMLDivElement, SectionHeaderProps>(
-  ({ className, title, description, action, ...props }, ref) => (
+  ({ className, title, description, action, index, ...props }, ref) => (
     <div
       ref={ref}
-      className={cn('mb-12 text-center max-w-3xl mx-auto', className)}
+      className={cn('mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-4', className)}
       {...props}
     >
-      <h2 className="mb-4 text-3xl font-bold tracking-tight sm:text-4xl">{title}</h2>
-      {description && <p className="text-lg text-muted-foreground">{description}</p>}
-      {action && <div className="mt-6">{action}</div>}
+      <div className="max-w-[640px]">
+        {index && <span className="eyebrow block">{index}</span>}
+        <h2 className="mt-2 font-serif text-[1.55rem] font-semibold tracking-wide sm:text-[1.75rem]">
+          {title}
+        </h2>
+        {description && (
+          <p className="mt-2.5 text-[0.92rem] leading-relaxed text-muted-foreground">{description}</p>
+        )}
+      </div>
+      {action && <div className="shrink-0 pb-1">{action}</div>}
     </div>
   )
 );

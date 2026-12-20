@@ -4,14 +4,8 @@ import { useState, useMemo } from 'react';
 import { Locale } from '@/content/config/i18n';
 import { cn } from '@/lib/utils';
 import { ProjectCard } from '@/components/content/ProjectCard';
-import { Section } from '@/components/ui/Section';
 import { Container } from '@/components/ui/Container';
-import { Tag } from '@/components/ui/Tag';
-import { Button } from '@/components/ui/Button';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/Select';
-import { Badge } from '@/components/ui/Badge';
-import { Filter, X } from 'lucide-react';
-import { Icon } from '@/components/ui/Icon';
+import { Search, X } from 'lucide-react';
 
 interface ProjectsPageContentProps {
   locale: Locale;
@@ -26,17 +20,21 @@ interface ProjectsPageContentProps {
     demoUrl?: string;
     paperUrl?: string;
     featured: boolean;
+    date?: string;
   }>;
 }
 
 const texts = {
   zh: {
-    filter: '筛选',
+    eyebrow: 'Projects / 项目',
+    title: '项目经历',
+    subtitle: '实习实践、研究与课程项目。按类别或关键词筛选。',
     clearFilters: '清除筛选',
-    allCategories: '全部分类',
+    allCategories: '全部',
     featuredOnly: '仅精选',
-    searchPlaceholder: '搜索项目...',
+    searchPlaceholder: '搜索项目、技术栈…',
     noResults: '未找到匹配的项目',
+    noResultsHint: '尝试调整筛选条件或搜索关键词。',
     projectsCount: '个项目',
     coreProjects: '核心项目',
     coreDesc: 'AI 应用与智能体工程 · 算法建模与工程实现主线',
@@ -44,12 +42,15 @@ const texts = {
     otherDesc: '课程项目、早期科研与课外创作',
   },
   en: {
-    filter: 'Filter',
-    clearFilters: 'Clear Filters',
-    allCategories: 'All Categories',
-    featuredOnly: 'Featured Only',
-    searchPlaceholder: 'Search projects...',
-    noResults: 'No matching projects found',
+    eyebrow: 'Projects',
+    title: 'Projects',
+    subtitle: 'Industry practice, research and coursework — filter by category or keyword.',
+    clearFilters: 'Clear filters',
+    allCategories: 'All',
+    featuredOnly: 'Featured only',
+    searchPlaceholder: 'Search projects, tech stack…',
+    noResults: 'No matching projects',
+    noResultsHint: 'Try adjusting the filters or search keyword.',
     projectsCount: 'projects',
     coreProjects: 'Core Projects',
     coreDesc: 'AI applications and agent engineering · algorithm modeling and engineering',
@@ -66,6 +67,8 @@ const categoryLabels: Record<string, Record<'zh' | 'en', string>> = {
   creative: { zh: '创作', en: 'Creative' },
 };
 
+const categoryOrder = ['industry', 'research', 'teaching', 'creative', 'open-source'];
+
 export function ProjectsPageContent({ locale, projects }: ProjectsPageContentProps) {
   const t = texts[locale];
   const [searchQuery, setSearchQuery] = useState('');
@@ -73,131 +76,151 @@ export function ProjectsPageContent({ locale, projects }: ProjectsPageContentPro
   const [featuredOnly, setFeaturedOnly] = useState(false);
 
   const categories = useMemo(() => {
-    const catSet = new Set(projects.map(p => p.category));
-    return Array.from(catSet).sort();
+    const present = new Set(projects.map(p => p.category));
+    return categoryOrder.filter(cat => present.has(cat));
   }, [projects]);
 
   const filteredProjects = useMemo(() => {
     return projects.filter(proj => {
-      const matchesSearch = !searchQuery || 
+      const matchesSearch =
+        !searchQuery ||
         proj.title[locale].toLowerCase().includes(searchQuery.toLowerCase()) ||
         proj.shortDescription[locale].toLowerCase().includes(searchQuery.toLowerCase()) ||
-        proj.techStack.some(t => t.toLowerCase().includes(searchQuery.toLowerCase()));
-      
+        proj.techStack.some(item => item.toLowerCase().includes(searchQuery.toLowerCase()));
+
       const matchesCategory = selectedCategory === 'all' || proj.category === selectedCategory;
       const matchesFeatured = !featuredOnly || proj.featured;
-      
+
       return matchesSearch && matchesCategory && matchesFeatured;
     });
   }, [projects, searchQuery, selectedCategory, featuredOnly, locale]);
 
-  const hasActiveFilters = searchQuery || selectedCategory !== 'all' || featuredOnly;
+  const hasActiveFilters = Boolean(searchQuery) || selectedCategory !== 'all' || featuredOnly;
 
   const coreProjects = useMemo(() => filteredProjects.filter(p => p.featured), [filteredProjects]);
   const otherProjects = useMemo(() => filteredProjects.filter(p => !p.featured), [filteredProjects]);
 
+  const clearFilters = () => {
+    setSearchQuery('');
+    setSelectedCategory('all');
+    setFeaturedOnly(false);
+  };
+
+  const chipClass = (active: boolean) =>
+    cn(
+      'rounded-full border px-3 py-1 text-[0.8rem] transition-colors',
+      active
+        ? 'border-foreground bg-foreground text-background'
+        : 'border-border text-muted-foreground hover:border-foreground/40 hover:text-foreground'
+    );
+
   return (
     <div className="min-h-screen">
-      {/* Header */}
-      <section className="py-16 sm:py-24 bg-muted/30 border-b">
+      {/* Page header */}
+      <section className="border-b border-border/70">
         <Container size="xl">
-          <div className="text-center max-w-3xl mx-auto">
-            <h1 className="mb-4 text-4xl font-bold tracking-tight sm:text-5xl">
-              {locale === 'zh' ? '项目经历' : 'Projects'}
+          <div className="py-14 sm:py-16">
+            <p className="eyebrow">{t.eyebrow}</p>
+            <h1 className="mt-3 font-serif text-[2rem] font-semibold tracking-wide sm:text-[2.4rem]">
+              {t.title}
             </h1>
-            <p className="text-lg text-muted-foreground">
-              {locale === 'zh'
-                ? '实习实践、研究与课程项目'
-                : 'Industry practice, research, and coursework projects'
-              }
+            <p className="mt-3 max-w-[560px] text-[0.95rem] leading-relaxed text-muted-foreground">
+              {t.subtitle}
             </p>
-            <div className="mt-6 flex items-center justify-center gap-4 text-sm text-muted-foreground">
-              <span>{filteredProjects.length} {t.projectsCount}</span>
-              {hasActiveFilters && (
-                <Button variant="ghost" size="sm" onClick={() => {
-                  setSearchQuery('');
-                  setSelectedCategory('all');
-                  setFeaturedOnly(false);
-                }} className="gap-1">
-                  <Icon icon={X} className="h-3 w-3" />
-                  {t.clearFilters}
-                </Button>
-              )}
-            </div>
           </div>
         </Container>
       </section>
 
-      {/* Filters */}
-      <section className="py-8 border-b bg-background">
+      {/* Filter bar */}
+      <div className="sticky top-16 z-30 border-b border-border/70 bg-background/90 backdrop-blur-md">
         <Container size="xl">
-          <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-            <div className="flex-1">
-              <label htmlFor="search" className="sr-only">{t.searchPlaceholder}</label>
-              <div className="relative max-w-md">
-                <Icon icon={Filter} className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+          <div className="flex flex-col gap-4 py-4 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setSelectedCategory('all')}
+                className={chipClass(selectedCategory === 'all')}
+              >
+                {t.allCategories}
+              </button>
+              {categories.map(cat => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setSelectedCategory(cat)}
+                  className={chipClass(selectedCategory === cat)}
+                >
+                  {categoryLabels[cat]?.[locale] || cat}
+                </button>
+              ))}
+            </div>
+
+            <div className="flex items-center gap-3">
+              <div className="relative flex-1 lg:w-64 lg:flex-none">
+                <Search className="pointer-events-none absolute left-0 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
                 <input
                   id="search"
                   type="search"
                   placeholder={t.searchPlaceholder}
                   value={searchQuery}
                   onChange={e => setSearchQuery(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2.5 text-sm border border-input bg-background rounded-lg placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                  aria-label={t.searchPlaceholder}
+                  className="w-full border-b border-border bg-transparent py-1.5 pl-6 pr-2 text-[0.84rem] text-foreground outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-foreground"
                 />
               </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-4">
-              <Select value={selectedCategory} onValueChange={setSelectedCategory}>
-                <SelectTrigger className="w-[160px]">
-                  <SelectValue placeholder={t.allCategories} />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">{t.allCategories}</SelectItem>
-                  {categories.map(cat => (
-                    <SelectItem key={cat} value={cat}>
-                      {categoryLabels[cat]?.[locale] || cat}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-
-              <Button
-                variant={featuredOnly ? 'primary' : 'outline'}
-                size="sm"
+              <button
+                type="button"
                 onClick={() => setFeaturedOnly(!featuredOnly)}
-                className="gap-1"
+                className={chipClass(featuredOnly)}
               >
                 {t.featuredOnly}
-              </Button>
+              </button>
             </div>
           </div>
         </Container>
-      </section>
+      </div>
 
-      {/* Projects Grid */}
-      <section className="py-12">
+      {/* Projects */}
+      <section className="py-10 sm:py-12">
         <Container size="xl">
+          <div className="mb-8 flex items-center justify-between gap-4">
+            <p className="text-[0.8rem] text-muted-foreground">
+              {filteredProjects.length} {t.projectsCount}
+            </p>
+            {hasActiveFilters && (
+              <button
+                type="button"
+                onClick={clearFilters}
+                className="inline-flex items-center gap-1 text-[0.8rem] text-muted-foreground transition-colors hover:text-foreground"
+              >
+                <X className="h-3.5 w-3.5" />
+                {t.clearFilters}
+              </button>
+            )}
+          </div>
+
           {filteredProjects.length === 0 ? (
-            <div className="text-center py-16">
-              <Icon icon={Filter} className="mx-auto h-12 w-12 text-muted-foreground/50 mb-4" />
-              <h3 className="text-lg font-medium mb-2">{t.noResults}</h3>
-              <p className="text-muted-foreground">
-                {locale === 'zh' 
-                  ? '尝试调整筛选条件或搜索关键词'
-                  : 'Try adjusting filters or search keywords'
-                }
-              </p>
+            <div className="border-t border-border/70 py-20 text-center">
+              <Search className="mx-auto mb-4 h-6 w-6 text-muted-foreground/60" />
+              <h3 className="font-serif text-[1.2rem] font-semibold">{t.noResults}</h3>
+              <p className="mt-2 text-[0.88rem] text-muted-foreground">{t.noResultsHint}</p>
+              <button
+                type="button"
+                onClick={clearFilters}
+                className="mt-6 rounded-full border border-border px-4 py-1.5 text-[0.82rem] text-foreground transition-colors hover:border-primary hover:text-primary"
+              >
+                {t.clearFilters}
+              </button>
             </div>
           ) : (
-            <div className="space-y-14">
+            <div className="space-y-16">
               {coreProjects.length > 0 && (
                 <div>
                   <div className="mb-6">
-                    <h2 className="accent-line inline-block text-2xl font-bold">{t.coreProjects}</h2>
-                    <p className="mt-2 text-sm text-muted-foreground">{t.coreDesc}</p>
+                    <h2 className="font-serif text-[1.4rem] font-semibold tracking-wide">{t.coreProjects}</h2>
+                    <p className="mt-1.5 text-[0.85rem] text-muted-foreground">{t.coreDesc}</p>
                   </div>
-                  <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                  <div className="grid gap-5 md:grid-cols-2">
                     {coreProjects.map(project => (
                       <ProjectCard key={project.slug} project={project} locale={locale} />
                     ))}
@@ -208,10 +231,10 @@ export function ProjectsPageContent({ locale, projects }: ProjectsPageContentPro
               {otherProjects.length > 0 && (
                 <div>
                   <div className="mb-6">
-                    <h2 className="accent-line inline-block text-2xl font-bold">{t.otherExperience}</h2>
-                    <p className="mt-2 text-sm text-muted-foreground">{t.otherDesc}</p>
+                    <h2 className="font-serif text-[1.4rem] font-semibold tracking-wide">{t.otherExperience}</h2>
+                    <p className="mt-1.5 text-[0.85rem] text-muted-foreground">{t.otherDesc}</p>
                   </div>
-                  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                     {otherProjects.map(project => (
                       <ProjectCard key={project.slug} project={project} locale={locale} compact />
                     ))}

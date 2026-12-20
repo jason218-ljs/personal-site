@@ -33,13 +33,19 @@ export function LanguageSwitcher({ locale, className }: LanguageSwitcherProps) {
       value={locale}
       onValueChange={handleLocaleChange as (value: Locale) => void}
     >
-      <SelectTrigger aria-label="Select language" className={cn('w-[100px]', className)}>
-        <Icon icon={Globe} className="mr-2 h-4 w-4" />
+      <SelectTrigger
+        aria-label="Select language"
+        className={cn(
+          'h-8 w-auto gap-1 rounded-full border-transparent bg-transparent px-2 text-[0.8rem] text-muted-foreground shadow-none hover:bg-secondary hover:text-foreground focus:ring-0 focus:ring-offset-0 [&>span]:text-[0.8rem]',
+          className
+        )}
+      >
+        <Icon icon={Globe} className="h-3.5 w-3.5 opacity-70" />
         <SelectValue placeholder={localeNames[locale]} />
       </SelectTrigger>
-      <SelectContent position="popper">
+      <SelectContent position="popper" className="rounded-lg border-border shadow-lg">
         {locales.map(loc => (
-          <SelectItem key={loc} value={loc}>
+          <SelectItem key={loc} value={loc} className="rounded-md text-[0.85rem]">
             {localeNames[loc]}
           </SelectItem>
         ))}

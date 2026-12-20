@@ -1,91 +1,57 @@
 'use client';
 
 import Link from 'next/link';
-import { cn } from '@/lib/utils';
 import { siteConfig } from '@/content/config/site';
 import { Locale } from '@/content/config/i18n';
-import { GraduationCap, User, GitBranch, Mail } from 'lucide-react';
-import { Icon } from '@/components/ui/Icon';
+import { GithubIcon } from '@/components/ui/GithubIcon';
 
 interface FooterProps {
   locale: Locale;
 }
 
-const socialLinks = [
-  { icon: Mail, href: `mailto:${siteConfig.email}`, label: { zh: '邮箱', en: 'Email' } },
-  { icon: GitBranch, href: siteConfig.social.github, label: { zh: 'GitHub', en: 'GitHub' } },
-  { icon: GraduationCap, href: siteConfig.social.googleScholar, label: { zh: 'Google Scholar', en: 'Google Scholar' } },
-  { icon: User, href: siteConfig.social.linkedin, label: { zh: 'LinkedIn', en: 'LinkedIn' } },
-  { icon: User, href: siteConfig.social.orcid, label: { zh: 'ORCID', en: 'ORCID' } },
-].filter(link => link.href);
-
 export function Footer({ locale }: FooterProps) {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t bg-muted/30" role="contentinfo">
-      <div className="mx-auto max-w-[80rem] px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid gap-8 md:grid-cols-3">
-          <div>
-            <h3 className="mb-4 font-semibold">{siteConfig.name}</h3>
-            <p className="text-sm text-muted-foreground">
-              {locale === 'zh'
-                ? '个人主页，展示项目经历、实习经历与联系方式。'
-                : 'Personal homepage showcasing projects, internship experience, and contact information.'
-              }
-            </p>
-          </div>
+    <footer className="border-t border-border/80" role="contentinfo">
+      <div className="mx-auto flex max-w-[70rem] flex-col gap-4 px-5 py-8 text-[0.8rem] text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <p>
+          © {currentYear} {locale === 'zh' ? siteConfig.name : 'Junsen Li'}
+          <span className="mx-2 text-border">/</span>
+          {locale === 'zh' ? '南京大学 · 计算机金融实验班' : 'Nanjing University · CS-Finance'}
+        </p>
 
-          <div>
-            <h4 className="mb-4 font-medium">{locale === 'zh' ? '快速链接' : 'Quick Links'}</h4>
-            <nav aria-label="Footer navigation">
-              <ul className="space-y-2 text-sm">
-                <li><Link href={`/${locale}`} className="text-muted-foreground hover:text-primary transition-colors">{locale === 'zh' ? '关于' : 'About'}</Link></li>
-                <li><Link href={`/${locale}/projects`} className="text-muted-foreground hover:text-primary transition-colors">{locale === 'zh' ? '项目' : 'Projects'}</Link></li>
-                <li><Link href={`/${locale}/contact`} className="text-muted-foreground hover:text-primary transition-colors">{locale === 'zh' ? '联系' : 'Contact'}</Link></li>
-              </ul>
-            </nav>
-          </div>
-
-          <div>
-            <h4 className="mb-4 font-medium">{locale === 'zh' ? '联系方式' : 'Contact'}</h4>
-            <address className="not-italic text-sm text-muted-foreground space-y-2">
-              <p>{siteConfig.affiliation[locale]}</p>
-              <p>
-                <a href={`mailto:${siteConfig.email}`} className="hover:text-primary transition-colors">
-                  {siteConfig.email}
-                </a>
-              </p>
-            </address>
-            
-            <div className="mt-6 flex gap-4">
-              {socialLinks.map(({ icon: IconComponent, href, label }) => (
-                <a
-                  key={label[locale]}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={cn(
-                    'text-muted-foreground hover:text-primary transition-colors',
-                    'h-5 w-5'
-                  )}
-                  aria-label={label[locale]}
-                >
-                  <IconComponent className="h-5 w-5" />
-                </a>
-              ))}
-            </div>
-          </div>
+        <div className="flex items-center gap-5">
+          <a href={`mailto:${siteConfig.email}`} className="transition-colors hover:text-foreground">
+            {locale === 'zh' ? '邮箱' : 'Email'}
+          </a>
+          {siteConfig.social.github && (
+            <a
+              href={siteConfig.social.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"
+            >
+              <GithubIcon className="h-3.5 w-3.5" />
+              GitHub
+            </a>
+          )}
+          <a
+            href={siteConfig.cvPdf[locale]}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="transition-colors hover:text-foreground"
+          >
+            {locale === 'zh' ? '简历 PDF' : 'CV PDF'}
+          </a>
+          <Link href={`/${locale}/projects`} className="transition-colors hover:text-foreground">
+            {locale === 'zh' ? '项目' : 'Projects'}
+          </Link>
         </div>
 
-        <div className="mt-12 border-t pt-8 text-center text-sm text-muted-foreground">
-          <p>
-            © {currentYear} {siteConfig.name}. {locale === 'zh' ? '保留所有权利。' : 'All rights reserved.'}
-          </p>
-          <p className="mt-2">
-            {locale === 'zh' ? '由 Next.js + Tailwind CSS 构建' : 'Built with Next.js + Tailwind CSS'}
-          </p>
-        </div>
+        <p className="font-mono text-[0.64rem] uppercase tracking-[0.14em] text-muted-foreground/80">
+          Last updated · 2026.12
+        </p>
       </div>
     </footer>
   );

@@ -8,7 +8,7 @@ interface CardProps extends HTMLAttributes<HTMLDivElement> {}
 const Card = forwardRef<HTMLDivElement, CardProps>(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={cn('rounded-lg border bg-card text-card-foreground shadow-sm', className)}
+    className={cn('rounded-xl border border-border bg-card text-card-foreground', className)}
     {...props}
   />
 ));
@@ -20,7 +20,7 @@ const CardHeader = forwardRef<HTMLDivElement, CardProps>(({ className, ...props 
 CardHeader.displayName = 'CardHeader';
 
 const CardTitle = forwardRef<HTMLHeadingElement, HTMLAttributes<HTMLHeadingElement>>(({ className, ...props }, ref) => (
-  <h3 ref={ref} className={cn('text-2xl font-semibold leading-none tracking-tight', className)} {...props} />
+  <h3 ref={ref} className={cn('font-serif text-xl font-semibold leading-snug tracking-wide', className)} {...props} />
 ));
 CardTitle.displayName = 'CardTitle';
 
@@ -30,7 +30,7 @@ const CardDescription = forwardRef<HTMLParagraphElement, HTMLAttributes<HTMLPara
 CardDescription.displayName = 'CardDescription';
 
 const CardContent = forwardRef<HTMLDivElement, CardProps>(({ className, ...props }, ref) => (
-  <div ref={ref} className={cn('p-6 pt-0', className)} {...props} />
+  <div ref={ref} className={cn('p-6', className)} {...props} />
 ));
 CardContent.displayName = 'CardContent';
 

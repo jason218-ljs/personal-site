@@ -10,17 +10,17 @@ interface ContainerProps extends HTMLAttributes<HTMLDivElement> {
 const Container = forwardRef<HTMLDivElement, ContainerProps>(
   ({ className, size = 'xl', children, ...props }, ref) => {
     const sizes = {
-      sm: 'max-w-3xl',
-      md: 'max-w-5xl',
-      lg: 'max-w-7xl',
-      xl: 'max-w-[80rem]',
+      sm: 'max-w-[40rem]',
+      md: 'max-w-[48rem]',
+      lg: 'max-w-[60rem]',
+      xl: 'max-w-[70rem]',
       full: 'max-w-full',
     };
 
     return (
       <div
         ref={ref}
-        className={cn('mx-auto w-full px-4 sm:px-6 lg:px-8', sizes[size], className)}
+        className={cn('mx-auto w-full px-5 sm:px-8', sizes[size], className)}
         {...props}
       >
         {children}

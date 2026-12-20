@@ -1,6 +1,6 @@
 'use client';
 
-import { forwardRef, ButtonHTMLAttributes, ReactNode } from 'react';
+import { forwardRef, ButtonHTMLAttributes } from 'react';
 import { Slot } from '@radix-ui/react-slot';
 import { cn } from '@/lib/utils';
 
@@ -13,21 +13,21 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = 'primary', size = 'md', loading, disabled, children, asChild = false, ...props }, ref) => {
-    const baseStyles = 'inline-flex items-center justify-center font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50 disabled:pointer-events-none';
-    
+    const baseStyles = 'inline-flex items-center justify-center rounded-full font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-50 disabled:pointer-events-none';
+
     const variants = {
       primary: 'bg-primary text-primary-foreground hover:bg-primary/90',
-      secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary/80',
-      outline: 'border border-input bg-background hover:bg-accent hover:text-accent-foreground',
-      ghost: 'hover:bg-accent hover:text-accent-foreground',
+      secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary/70',
+      outline: 'border border-border bg-transparent text-foreground hover:border-primary hover:text-primary',
+      ghost: 'text-muted-foreground hover:bg-secondary hover:text-foreground',
       link: 'text-primary underline-offset-4 hover:underline',
     };
 
     const sizes = {
-      sm: 'h-9 rounded-md px-3 text-sm',
-      md: 'h-10 rounded-md px-4 py-2',
-      lg: 'h-11 rounded-md px-8 text-lg',
-      icon: 'h-10 w-10 rounded-md',
+      sm: 'h-8 px-3.5 text-[0.8rem]',
+      md: 'h-10 px-5 text-[0.88rem]',
+      lg: 'h-11 px-6 text-[0.92rem]',
+      icon: 'h-9 w-9',
     };
 
     const Comp = asChild ? Slot : 'button';

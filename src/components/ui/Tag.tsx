@@ -11,22 +11,22 @@ interface TagProps extends HTMLAttributes<HTMLSpanElement> {
 const Tag = forwardRef<HTMLSpanElement, TagProps>(
   ({ className, variant = 'default', size = 'md', children, ...props }, ref) => {
     const variants = {
-      default: 'bg-primary/10 text-primary border border-primary/20',
-      outline: 'bg-transparent text-foreground border border-border',
-      secondary: 'bg-secondary text-secondary-foreground border border-secondary',
-      accent: 'bg-accent text-accent-foreground border border-accent',
+      default: 'bg-secondary text-muted-foreground',
+      outline: 'border border-border bg-transparent text-muted-foreground',
+      secondary: 'bg-secondary text-secondary-foreground',
+      accent: 'bg-academic-gold-light text-academic-gold',
     };
 
     const sizes = {
-      sm: 'px-2 py-0.5 text-xs',
-      md: 'px-2.5 py-1 text-sm',
+      sm: 'px-1.5 py-0.5 text-[0.68rem]',
+      md: 'px-2.5 py-0.5 text-[0.75rem]',
     };
 
     return (
       <span
         ref={ref}
         className={cn(
-          'inline-flex items-center font-medium rounded-full transition-colors',
+          'inline-flex items-center rounded-md font-sans leading-relaxed transition-colors',
           variants[variant],
           sizes[size],
           className

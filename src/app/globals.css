@@ -1,66 +1,67 @@
 @import "tailwindcss";
 
 /* ============================================
-   CSS Custom Properties - Design System
+   Design Tokens — Editorial Minimal
    ============================================ */
 :root {
-  /* Colors - Light Mode */
-  --color-background: #fafafa;
-  --color-foreground: #18181b;
+  color-scheme: light;
+
+  --color-background: #faf9f6;
+  --color-foreground: #1b1a18;
   --color-card: #ffffff;
-  --color-card-foreground: #18181b;
+  --color-card-foreground: #1b1a18;
   --color-popover: #ffffff;
-  --color-popover-foreground: #18181b;
-  --color-primary: #1e3a5f;
-  --color-primary-foreground: #fafafa;
-  --color-secondary: #f4f4f5;
-  --color-secondary-foreground: #18181b;
-  --color-muted: #f4f4f5;
-  --color-muted-foreground: #71717a;
-  --color-accent: #f4f4f5;
-  --color-accent-foreground: #18181b;
-  --color-destructive: #dc2626;
+  --color-popover-foreground: #1b1a18;
+  --color-primary: #1f3a5f;
+  --color-primary-foreground: #faf9f6;
+  --color-secondary: #f1efe9;
+  --color-secondary-foreground: #1b1a18;
+  --color-muted: #f3f1eb;
+  --color-muted-foreground: #6f6a61;
+  --color-accent: #f1efe9;
+  --color-accent-foreground: #1b1a18;
+  --color-destructive: #b91c1c;
   --color-destructive-foreground: #fafafa;
-  --color-border: #e4e4e7;
-  --color-input: #e4e4e7;
-  --color-ring: #1e3a5f;
-  --color-success: #16a34a;
-  --color-warning: #ca8a04;
-  --color-info: #2563eb;
+  --color-border: #e5e0d6;
+  --color-input: #ddd7ca;
+  --color-ring: #1f3a5f;
+  --color-success: #15803d;
+  --color-warning: #a16207;
+  --color-info: #1d4ed8;
 
-  /* Academic accent colors */
-  --color-academic-gold: #c9a84c;
-  --color-academic-gold-light: #f0e6c4;
-  --color-academic-blue: #1e3a5f;
-  --color-academic-blue-light: #dbe4ef;
+  /* Editorial accent — bronze/ink, used sparingly */
+  --color-academic-gold: #96773c;
+  --color-academic-gold-light: #efe4cb;
+  --color-academic-blue: #1f3a5f;
+  --color-academic-blue-light: #e3e9f1;
 
-  /* Radius */
+  /* Shadows — almost invisible */
+  --shadow-xs: 0 1px 2px 0 rgb(27 26 24 / 0.04);
+  --shadow-sm: 0 1px 3px 0 rgb(27 26 24 / 0.06), 0 1px 2px -1px rgb(27 26 24 / 0.04);
+  --shadow-md: 0 4px 12px -2px rgb(27 26 24 / 0.08);
+  --shadow-lg: 0 12px 28px -8px rgb(27 26 24 / 0.12);
+  --shadow-xl: 0 20px 40px -12px rgb(27 26 24 / 0.16);
+
+  /* Radius — tighter, editorial */
   --radius-xs: 0.25rem;
   --radius-sm: 0.375rem;
   --radius-md: 0.5rem;
   --radius-lg: 0.75rem;
   --radius-xl: 1rem;
-  --radius-2xl: 1.5rem;
+  --radius-2xl: 1.25rem;
   --radius-full: 9999px;
 
-  /* Shadows */
-  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
-  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
-
-  /* Transitions */
+  /* Motion */
   --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
   --transition-normal: 200ms cubic-bezier(0.4, 0, 0.2, 1);
   --transition-slow: 300ms cubic-bezier(0.4, 0, 0.2, 1);
 
-  /* Fonts */
-  --font-sans: var(--font-inter), "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", system-ui, -apple-system, sans-serif;
-  --font-serif: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", serif;
-  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+  /* Typography — self-hosted via Fontsource */
+  --font-sans: 'Inter Variable', 'Noto Sans SC Variable', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+  --font-serif: 'Noto Serif SC Variable', 'Songti SC', 'STSong', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
 
-  /* Spacing */
+  /* Spacing scale */
   --space-0: 0;
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -75,47 +76,99 @@
   --space-20: 5rem;
   --space-24: 6rem;
 
-  /* Container */
-  --container-max: 80rem;
-  --container-padding: 1.5rem;
+  /* Layout */
+  --container-max: 70rem;
+  --container-padding: 1.25rem;
 }
 
+/* Dark tokens — applied by class (ThemeProvider) or by system preference
+   before hydration. Keep the two blocks in sync. */
 .dark {
-  /* Colors - Dark Mode */
-  --color-background: #09090b;
-  --color-foreground: #fafafa;
-  --color-card: #18181b;
-  --color-card-foreground: #fafafa;
-  --color-popover: #18181b;
-  --color-popover-foreground: #fafafa;
-  --color-primary: #dbe4ef;
-  --color-primary-foreground: #09090b;
-  --color-secondary: #27272a;
-  --color-secondary-foreground: #fafafa;
-  --color-muted: #27272a;
-  --color-muted-foreground: #a1a1aa;
-  --color-accent: #27272a;
-  --color-accent-foreground: #fafafa;
-  --color-destructive: #ef4444;
-  --color-destructive-foreground: #fafafa;
-  --color-border: #3f3f46;
-  --color-input: #3f3f46;
-  --color-ring: #dbe4ef;
-  --color-success: #22c55e;
-  --color-warning: #eab308;
-  --color-info: #3b82f6;
+  color-scheme: dark;
 
-  --color-academic-gold: #d4b85c;
-  --color-academic-gold-light: #3d331a;
-  --color-academic-blue: #dbe4ef;
-  --color-academic-blue-light: #1e2a44;
+  --color-background: #121211;
+  --color-foreground: #ece9e2;
+  --color-card: #191817;
+  --color-card-foreground: #ece9e2;
+  --color-popover: #191817;
+  --color-popover-foreground: #ece9e2;
+  --color-primary: #c9d6e8;
+  --color-primary-foreground: #121211;
+  --color-secondary: #22201d;
+  --color-secondary-foreground: #ece9e2;
+  --color-muted: #1d1c1a;
+  --color-muted-foreground: #a39d92;
+  --color-accent: #22201d;
+  --color-accent-foreground: #ece9e2;
+  --color-destructive: #f87171;
+  --color-destructive-foreground: #121211;
+  --color-border: #2c2a26;
+  --color-input: #3a3732;
+  --color-ring: #c9d6e8;
+  --color-success: #4ade80;
+  --color-warning: #eab308;
+  --color-info: #60a5fa;
+
+  --color-academic-gold: #c9a961;
+  --color-academic-gold-light: #3a3120;
+  --color-academic-blue: #c9d6e8;
+  --color-academic-blue-light: #1c2634;
+
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.4);
+  --shadow-md: 0 4px 12px -2px rgb(0 0 0 / 0.5);
+  --shadow-lg: 0 12px 28px -8px rgb(0 0 0 / 0.6);
+  --shadow-xl: 0 20px 40px -12px rgb(0 0 0 / 0.7);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    color-scheme: dark;
+
+    --color-background: #121211;
+    --color-foreground: #ece9e2;
+    --color-card: #191817;
+    --color-card-foreground: #ece9e2;
+    --color-popover: #191817;
+    --color-popover-foreground: #ece9e2;
+    --color-primary: #c9d6e8;
+    --color-primary-foreground: #121211;
+    --color-secondary: #22201d;
+    --color-secondary-foreground: #ece9e2;
+    --color-muted: #1d1c1a;
+    --color-muted-foreground: #a39d92;
+    --color-accent: #22201d;
+    --color-accent-foreground: #ece9e2;
+    --color-destructive: #f87171;
+    --color-destructive-foreground: #121211;
+    --color-border: #2c2a26;
+    --color-input: #3a3732;
+    --color-ring: #c9d6e8;
+    --color-success: #4ade80;
+    --color-warning: #eab308;
+    --color-info: #60a5fa;
+
+    --color-academic-gold: #c9a961;
+    --color-academic-gold-light: #3a3120;
+    --color-academic-blue: #c9d6e8;
+    --color-academic-blue-light: #1c2634;
+
+    --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+    --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.4);
+    --shadow-md: 0 4px 12px -2px rgb(0 0 0 / 0.5);
+    --shadow-lg: 0 12px 28px -8px rgb(0 0 0 / 0.6);
+    --shadow-xl: 0 20px 40px -12px rgb(0 0 0 / 0.7);
+  }
+}
+
+.light {
+  color-scheme: light;
 }
 
 /* ============================================
-   Tailwind Theme Configuration
+   Tailwind Theme Bridge
    ============================================ */
 @theme inline {
-  /* Colors */
   --color-background: var(--color-background);
   --color-foreground: var(--color-foreground);
   --color-card: var(--color-card);
@@ -139,13 +192,11 @@
   --color-warning: var(--color-warning);
   --color-info: var(--color-info);
 
-  /* Academic colors */
   --color-academic-gold: var(--color-academic-gold);
   --color-academic-gold-light: var(--color-academic-gold-light);
   --color-academic-blue: var(--color-academic-blue);
   --color-academic-blue-light: var(--color-academic-blue-light);
 
-  /* Radius */
   --radius-xs: var(--radius-xs);
   --radius-sm: var(--radius-sm);
   --radius-md: var(--radius-md);
@@ -154,19 +205,16 @@
   --radius-2xl: var(--radius-2xl);
   --radius-full: var(--radius-full);
 
-  /* Shadows */
   --shadow-xs: var(--shadow-xs);
   --shadow-sm: var(--shadow-sm);
   --shadow-md: var(--shadow-md);
   --shadow-lg: var(--shadow-lg);
   --shadow-xl: var(--shadow-xl);
 
-  /* Fonts */
   --font-sans: var(--font-sans);
   --font-serif: var(--font-serif);
   --font-mono: var(--font-mono);
 
-  /* Spacing */
   --spacing-0: var(--space-0);
   --spacing-1: var(--space-1);
   --spacing-2: var(--space-2);
@@ -181,7 +229,6 @@
   --spacing-20: var(--space-20);
   --spacing-24: var(--space-24);
 
-  /* Animation */
   --animate-fade-in: fade-in var(--transition-normal);
   --animate-slide-up: slide-up var(--transition-normal);
   --animate-slide-down: slide-down var(--transition-normal);
@@ -189,7 +236,7 @@
 }
 
 /* ============================================
-   Keyframe Animations
+   Keyframes
    ============================================ */
 @keyframes fade-in {
   from { opacity: 0; }
@@ -197,191 +244,256 @@
 }
 
 @keyframes slide-up {
-  from { opacity: 0; transform: translateY(10px); }
+  from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes slide-down {
-  from { opacity: 0; transform: translateY(-10px); }
+  from { opacity: 0; transform: translateY(-8px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes scale-in {
-  from { opacity: 0; transform: scale(0.95); }
+  from { opacity: 0; transform: scale(0.97); }
   to { opacity: 1; transform: scale(1); }
 }
 
+@layer base {
+  /* ============================================
+     Base
+     ============================================ */
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    background-color: var(--color-background);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    font-size: 1rem;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-primary);
+    color: var(--color-primary-foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 3px;
+  }
+
+  /* ============================================
+     Typography
+     ============================================ */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 0.01em;
+    color: var(--color-foreground);
+  }
+
+  p {
+    line-height: 1.8;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+    transition: color var(--transition-fast), border-color var(--transition-fast);
+  }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+    background-color: var(--color-muted);
+    padding: 0.1rem 0.35rem;
+    border-radius: var(--radius-xs);
+  }
+
+  pre {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    line-height: 1.75;
+    background-color: #1a1917;
+    color: #e6e2d9;
+    padding: 1.25rem 1.5rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+    overflow-x: auto;
+    tab-size: 2;
+  }
+
+  pre code {
+    background: none;
+    padding: 0;
+    font-size: inherit;
+    color: inherit;
+  }
+}
+
 /* ============================================
-   Base Styles
+   Editorial Helpers
    ============================================ */
-* {
-  box-sizing: border-box;
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-muted-foreground);
 }
 
-html {
-  scroll-behavior: smooth;
-  -webkit-text-size-adjust: 100%;
-}
-
-body {
-  background-color: var(--color-background);
-  color: var(--color-foreground);
-  font-family: var(--font-sans);
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-}
-
-/* Selection */
-::selection {
-  background-color: var(--color-primary);
-  color: var(--color-primary-foreground);
-}
-
-/* Focus visible */
-:focus-visible {
-  outline: 2px solid var(--color-ring);
-  outline-offset: 2px;
-}
-
-/* ============================================
-   Typography
-   ============================================ */
-h1, h2, h3, h4, h5, h6 {
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-  color: var(--color-foreground);
-}
-
-h1 { font-size: clamp(2.25rem, 5vw, 3.75rem); }
-h2 { font-size: clamp(1.875rem, 4vw, 3rem); }
-h3 { font-size: clamp(1.5rem, 3vw, 2.25rem); }
-h4 { font-size: clamp(1.25rem, 2.5vw, 1.5rem); }
-h5 { font-size: clamp(1.125rem, 2vw, 1.25rem); }
-h6 { font-size: clamp(1rem, 1.5vw, 1.125rem); }
-
-p {
-  line-height: 1.7;
-  color: var(--color-foreground);
-}
-
-a {
-  color: var(--color-primary);
-  text-decoration: none;
+.link-quiet {
+  color: var(--color-muted-foreground);
   transition: color var(--transition-fast);
 }
 
-a:hover {
-  color: var(--color-academic-gold);
-}
-
-code {
-  font-family: var(--font-mono);
-  font-size: 0.875em;
-  background-color: var(--color-muted);
-  padding: 0.125rem 0.375rem;
-  border-radius: var(--radius-sm);
-}
-
-pre {
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
-  line-height: 1.7;
-  background-color: #1e1e1e;
-  color: #d4d4d4;
-  padding: 1.5rem;
-  border-radius: var(--radius-lg);
-  overflow-x: auto;
-  tab-size: 2;
-}
-
-pre code {
-  background: none;
-  padding: 0;
-  font-size: inherit;
-  color: inherit;
-}
-
-/* ============================================
-   Prose / Markdown Content Styles
-   ============================================ */
-.prose {
-  max-width: none;
+.link-quiet:hover {
   color: var(--color-foreground);
 }
 
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-primary);
+}
+
+.link-arrow svg {
+  transition: transform var(--transition-fast);
+}
+
+.link-arrow:hover svg {
+  transform: translate(2px, -2px);
+}
+
+/* ============================================
+   Prose / Markdown
+   ============================================ */
+.prose {
+  max-width: 760px;
+  color: var(--color-foreground);
+  font-size: 1.0625rem;
+  line-height: 1.9;
+}
+
 .prose h1, .prose h2, .prose h3, .prose h4 {
-  scroll-margin-top: 5rem;
+  scroll-margin-top: 5.5rem;
+  letter-spacing: 0.01em;
 }
 
 .prose h2 {
+  font-size: 1.45rem;
   border-bottom: 1px solid var(--color-border);
-  padding-bottom: 0.5rem;
-  margin-top: 2.5rem;
-  margin-bottom: 1.5rem;
+  padding-bottom: 0.55rem;
+  margin-top: 2.4em;
+  margin-bottom: 1em;
 }
 
 .prose h3 {
-  margin-top: 2rem;
-  margin-bottom: 1rem;
+  font-size: 1.18rem;
+  margin-top: 2em;
+  margin-bottom: 0.75em;
 }
 
 .prose p {
-  margin-top: 1rem;
-  margin-bottom: 1rem;
+  margin-top: 1.05em;
+  margin-bottom: 1.05em;
+}
+
+.prose a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--color-primary) 35%, transparent);
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+}
+
+.prose a:hover {
+  text-decoration-color: var(--color-primary);
+}
+
+.prose strong {
+  font-weight: 600;
+  color: var(--color-foreground);
 }
 
 .prose ul, .prose ol {
-  margin-top: 1rem;
-  margin-bottom: 1rem;
-  padding-left: 1.5rem;
+  margin-top: 1em;
+  margin-bottom: 1em;
+  padding-left: 1.4em;
+}
+
+.prose ul {
+  list-style: disc;
+}
+
+.prose ol {
+  list-style: decimal;
 }
 
 .prose li {
-  margin-top: 0.5rem;
-  margin-bottom: 0.5rem;
+  margin-top: 0.45em;
+  margin-bottom: 0.45em;
+  padding-left: 0.2em;
+}
+
+.prose li::marker {
+  color: var(--color-muted-foreground);
 }
 
 .prose blockquote {
-  border-left: 3px solid var(--color-primary);
-  padding-left: 1rem;
-  margin-left: 0;
-  margin-right: 0;
-  font-style: italic;
+  border-left: 2px solid var(--color-academic-gold);
+  padding: 0.35rem 0 0.35rem 1.25rem;
+  margin: 1.75rem 0;
   color: var(--color-muted-foreground);
-  background-color: var(--color-muted);
-  padding: 1rem 1.5rem;
-  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+  font-style: normal;
 }
 
 .prose table {
   width: 100%;
   border-collapse: collapse;
-  margin-top: 1.5rem;
-  margin-bottom: 1.5rem;
-  font-size: 0.875rem;
+  margin-top: 1.75rem;
+  margin-bottom: 1.75rem;
+  font-size: 0.9rem;
+  line-height: 1.7;
 }
 
 .prose th, .prose td {
-  border: 1px solid var(--color-border);
-  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--color-border);
+  padding: 0.65rem 0.85rem;
   text-align: left;
+  vertical-align: top;
 }
 
 .prose th {
-  background-color: var(--color-muted);
-  font-weight: 600;
-}
-
-.prose tr:nth-child(even) td {
-  background-color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted-foreground);
+  border-bottom-color: var(--color-foreground);
 }
 
 .prose img {
   border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
   margin-top: 1.5rem;
   margin-bottom: 1.5rem;
 }
@@ -415,48 +527,33 @@ pre code {
 }
 
 /* ============================================
-   Print Styles
+   Print
    ============================================ */
 @media print {
   header, footer, nav, .no-print {
     display: none !important;
   }
-  
+
   body {
     background: white !important;
     color: black !important;
-    font-size: 12pt;
-    line-height: 1.5;
+    font-size: 11pt;
+    line-height: 1.6;
   }
-  
+
   a {
     text-decoration: none;
     color: black !important;
   }
-  
-  a[href^="http"]::after {
-    content: " (" attr(href) ")";
-    font-size: 0.8em;
-    font-weight: normal;
-  }
-  
-  .container {
-    max-width: none;
-    padding: 0;
-  }
-  
-  .prose {
-    max-width: none;
-  }
-  
+
   .prose h2 {
     page-break-after: avoid;
   }
-  
+
   .prose pre, .prose blockquote {
     page-break-inside: avoid;
   }
-  
+
   @page {
     margin: 2cm;
   }
@@ -477,28 +574,29 @@ pre code {
 }
 
 /* ============================================
-   Scrollbar Styles
+   Scrollbar
    ============================================ */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--color-muted);
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-muted-foreground);
+  background: var(--color-border);
   border-radius: var(--radius-full);
+  border: 3px solid var(--color-background);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-foreground);
+  background: var(--color-muted-foreground);
 }
 
 /* ============================================
-   Utility Classes
+   Utilities
    ============================================ */
 .text-balance {
   text-wrap: balance;
@@ -512,7 +610,6 @@ pre code {
   animation: slide-up var(--transition-normal) ease-out forwards;
 }
 
-/* Academic specific */
 .accent-line {
   position: relative;
 }
@@ -520,21 +617,18 @@ pre code {
 .accent-line::after {
   content: '';
   position: absolute;
-  bottom: -0.5rem;
+  bottom: -0.65rem;
   left: 0;
-  width: 3rem;
-  height: 3px;
-  background: linear-gradient(90deg, var(--color-primary), var(--color-academic-gold));
+  width: 2.25rem;
+  height: 2px;
+  background: var(--color-academic-gold);
   border-radius: var(--radius-full);
 }
 
-/* Card hover effect */
 .card-hover {
-  transition: transform var(--transition-normal), box-shadow var(--transition-normal), border-color var(--transition-normal);
+  transition: border-color var(--transition-normal), background-color var(--transition-normal), transform var(--transition-normal);
 }
 
 .card-hover:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-lg);
-  border-color: var(--color-primary);
+  border-color: color-mix(in srgb, var(--color-primary) 45%, var(--color-border));
 }

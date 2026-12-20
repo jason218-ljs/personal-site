@@ -1,17 +1,15 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
+import { Fragment } from 'react';
 import { Locale } from '@/content/config/i18n';
 import { siteConfig } from '@/content/config/site';
-import { Button } from '@/components/ui/Button';
-import { Card, CardContent } from '@/components/ui/Card';
 import { Tag } from '@/components/ui/Tag';
 import { Section, SectionHeader } from '@/components/ui/Section';
 import { Container } from '@/components/ui/Container';
 import { ProjectCard } from '@/components/content/ProjectCard';
-import { Download, Mail, MapPin, Building2, Award, GraduationCap, Briefcase, ExternalLink } from 'lucide-react';
-import { Icon } from '@/components/ui/Icon';
+import { GithubIcon } from '@/components/ui/GithubIcon';
+import { ArrowRight, Download, Mail } from 'lucide-react';
 
 interface AboutPageContentProps {
   locale: Locale;
@@ -57,129 +55,184 @@ interface AboutPageContentProps {
     githubUrl?: string;
     demoUrl?: string;
     paperUrl?: string;
+    date?: string;
   }>;
 }
 
 const texts = {
   zh: {
     cvDownload: '下载简历',
-    cvPreview: '预览',
-    researchInterests: '研究兴趣',
+    emailMe: '发邮件',
+    focus: '关注方向',
+    about: '关于',
     capabilities: '核心能力',
-    learningPath: '学习路径',
+    educationExperience: '教育与经历',
     education: '教育背景',
-    experience: '实习经历',
+    experience: '实习与经历',
     awards: '荣誉与科研',
     selectedProjects: '代表性项目',
     viewAll: '查看全部',
-    present: '至今',
+    learningPath: '学习路径',
+    evidence: '支撑',
   },
   en: {
     cvDownload: 'Download CV',
-    cvPreview: 'Preview',
-    researchInterests: 'Research Interests',
+    emailMe: 'Email me',
+    focus: 'Focus',
+    about: 'About',
     capabilities: 'Core Capabilities',
-    learningPath: 'Learning Path',
+    educationExperience: 'Education & Experience',
     education: 'Education',
     experience: 'Experience',
     awards: 'Honors & Research',
     selectedProjects: 'Selected Projects',
-    viewAll: 'View All',
-    present: 'Present',
+    viewAll: 'View all',
+    learningPath: 'Learning Path',
+    evidence: 'Evidence',
   },
 };
+
+function TimelineRow({
+  period,
+  title,
+  subtitle,
+  description,
+}: {
+  period: string;
+  title: string;
+  subtitle: string;
+  description?: string;
+}) {
+  return (
+    <div className="group grid gap-1.5 sm:grid-cols-[11.5rem_1fr] sm:gap-8">
+      <div className="pt-0.5 font-mono text-[0.72rem] tracking-wide text-muted-foreground sm:whitespace-nowrap">{period}</div>
+      <div className="relative border-l border-border pb-8 pl-6 last:pb-0 sm:pb-9">
+        <span className="absolute -left-[3.5px] top-[0.5rem] h-[7px] w-[7px] rounded-full border border-background bg-academic-gold/60 transition-colors group-hover:bg-academic-gold" />
+        <h4 className="font-sans text-[1rem] font-semibold leading-snug tracking-normal text-foreground">
+          {title}
+        </h4>
+        <p className="mt-1 text-[0.88rem] leading-relaxed text-muted-foreground">{subtitle}</p>
+        {description && (
+          <p className="mt-2 max-w-[660px] text-[0.88rem] leading-[1.85] text-foreground/80">
+            {description}
+          </p>
+        )}
+      </div>
+    </div>
+  );
+}
 
 export function AboutPageContent({ locale, about, projects }: AboutPageContentProps) {
   const t = texts[locale];
   const config = siteConfig;
+  const paragraphs = about?.bio?.[locale]?.split('\n\n').filter(Boolean) ?? [];
 
   return (
     <div className="flex-1">
-      {/* Hero Section */}
-      <section className="relative py-20 sm:py-28 lg:py-32">
+      {/* Hero */}
+      <section>
         <Container size="xl">
-          <div className="grid gap-12 lg:grid-cols-4 lg:gap-16 items-start">
-            <div className="lg:col-span-1">
-              <div className="relative aspect-square max-w-xs mx-auto lg:max-w-none lg:mx-0">
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-accent/10 rounded-full blur-2xl" />
-                <Image
-                  src={config.avatar}
-                  alt={config.name}
-                  fill
-                  className="rounded-full object-cover ring-4 ring-background shadow-xl"
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 25vw"
-                />
-              </div>
+          <div className="py-14 sm:py-20 lg:py-24">
+            <p className="flex items-start gap-2.5 text-[0.8rem] leading-relaxed tracking-wide text-muted-foreground">
+              <span className="mt-[0.5rem] h-1.5 w-1.5 shrink-0 rounded-full bg-academic-gold" />
+              {locale === 'zh'
+                ? '南京大学 · 计算机科学与技术（计算机金融实验班）· 2025 级'
+                : 'Nanjing University · CS & Technology (CS-Finance Experimental Class) · Class of 2025'}
+            </p>
+
+            <h1 className="mt-5 font-serif text-[2.5rem] font-semibold leading-[1.15] tracking-[0.02em] sm:text-[3.2rem]">
+              {locale === 'zh' ? config.name : 'Junsen Li'}
+              <span className="ml-3 align-baseline font-mono text-[0.72rem] font-normal uppercase tracking-[0.22em] text-muted-foreground sm:ml-4">
+                {locale === 'zh' ? 'Junsen Li' : '李俊森'}
+              </span>
+            </h1>
+
+            <p className="mt-5 text-[1.08rem] font-medium text-primary sm:text-[1.18rem]">
+              {config.position[locale]}
+            </p>
+            <p className="mt-1.5 text-[0.92rem] text-muted-foreground">{config.affiliation[locale]}</p>
+
+            <p className="mt-7 max-w-[640px] text-[1.0625rem] leading-[1.9] text-foreground/85">
+              {config.intro[locale]}
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a
+                href={config.cvPdf[locale]}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-10 items-center gap-2 rounded-full bg-primary px-5 text-[0.86rem] font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+              >
+                <Download className="h-3.5 w-3.5" />
+                {t.cvDownload}
+              </a>
+              <a
+                href={`mailto:${config.email}`}
+                className="inline-flex h-10 items-center gap-2 rounded-full border border-border px-5 text-[0.86rem] font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
+              >
+                <Mail className="h-3.5 w-3.5" />
+                {t.emailMe}
+              </a>
+              {config.social.github && (
+                <a
+                  href={config.social.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-10 items-center gap-2 rounded-full px-3 text-[0.86rem] text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  <GithubIcon className="h-4 w-4" />
+                  GitHub
+                </a>
+              )}
+              <a
+                href={`mailto:${config.email}`}
+                className="hidden font-mono text-[0.76rem] text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline sm:inline"
+              >
+                {config.email}
+              </a>
             </div>
 
-            <div className="lg:col-span-3 space-y-8 text-center lg:text-left">
-              <div className="space-y-4">
-                <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-                  {config.name}
-                </h1>
-                <p className="text-xl text-muted-foreground font-medium">
-                  {config.position[locale]}
-                </p>
-                <p className="text-lg text-muted-foreground">
-                  {config.affiliation[locale]}
-                </p>
-              </div>
+            <dl className="mt-12 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-border pt-7 sm:grid-cols-4">
+              {config.highlights[locale].map(item => (
+                <div key={item.label}>
+                  <dt className="eyebrow text-[0.6rem]">{item.label}</dt>
+                  <dd className="mt-1.5 text-[0.88rem] font-medium leading-snug text-foreground">
+                    {item.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
 
-              <div className="flex flex-wrap items-center justify-center gap-4 lg:justify-start">
-                <Button size="lg" className="gap-2" onClick={() => window.open(config.cvPdf[locale], '_blank')}>
-                  <Icon icon={Download} className="h-4 w-4" />
-                  {t.cvDownload}
-                </Button>
-                <Button variant="outline" size="lg" className="gap-2" onClick={() => window.open(config.cvPdf[locale], '_blank')}>
-                  <Icon icon={ExternalLink} className="h-4 w-4" />
-                  {t.cvPreview}
-                </Button>
-                <a
-                  href={`mailto:${config.email}`}
-                  className="flex items-center gap-2 text-lg text-muted-foreground hover:text-primary transition-colors"
-                >
-                  <Icon icon={Mail} className="h-5 w-5" />
-                  {config.email}
-                </a>
-              </div>
-
-              <div className="flex flex-wrap items-center justify-center gap-6 lg:justify-start text-sm text-muted-foreground">
-                {config.social.github && (
-                  <a href={config.social.github} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:text-primary transition-colors">
-                    <Icon icon={Building2} className="h-4 w-4" />
-                    GitHub
-                  </a>
-                )}
-              </div>
+            <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 text-[0.82rem] text-muted-foreground">
+              <span className="eyebrow mr-1 text-[0.6rem]">{t.focus}</span>
+              {config.researchInterests[locale].map((interest, i) => (
+                <Fragment key={i}>
+                  {i > 0 && <span className="text-border">/</span>}
+                  <span>{interest}</span>
+                </Fragment>
+              ))}
             </div>
           </div>
         </Container>
       </section>
 
-      {/* Research Interests */}
-      {config.researchInterests[locale].length > 0 && (
-        <Section variant="muted">
+      {/* About / Bio */}
+      {paragraphs.length > 0 && (
+        <Section variant="bordered">
           <Container size="xl">
-            <SectionHeader title={t.researchInterests} />
-            <div className="flex flex-wrap justify-center gap-3">
-              {config.researchInterests[locale].map((interest, i) => (
-                <Tag key={i} variant="outline" size="md">
-                  {interest}
-                </Tag>
-              ))}
-            </div>
-          </Container>
-        </Section>
-      )}
-
-      {/* Bio */}
-      {about?.bio?.[locale] && (
-        <Section>
-          <Container size="lg">
-            <div className="prose prose-lg max-w-none dark:prose-invert">
-              {about.bio[locale].split('\n\n').map((para, i) => (
-                <p key={i}>{para}</p>
+            <SectionHeader index="01 / About" title={t.about} />
+            <div className="max-w-[760px] space-y-6">
+              {paragraphs.map((para, i) => (
+                <p
+                  key={i}
+                  className={
+                    i === 0
+                      ? 'text-[1.1rem] leading-[1.95] text-foreground'
+                      : 'text-[1.03rem] leading-[1.95] text-foreground/85'
+                  }
+                >
+                  {para}
+                </p>
               ))}
             </div>
           </Container>
@@ -188,32 +241,37 @@ export function AboutPageContent({ locale, about, projects }: AboutPageContentPr
 
       {/* Core Capabilities */}
       {about?.capabilities && about.capabilities.length > 0 && (
-        <Section variant="muted">
+        <Section variant="bordered">
           <Container size="xl">
-            <SectionHeader title={t.capabilities} />
-            <div className="grid gap-5 md:grid-cols-2">
+            <SectionHeader index="02 / Capabilities" title={t.capabilities} />
+            <div className="grid gap-x-14 gap-y-10 md:grid-cols-2">
               {about.capabilities.map((cap, i) => (
-                <Card key={i} className="h-full">
-                  <CardContent className="flex h-full flex-col p-6">
-                    <h3 className="text-base font-semibold text-primary">{cap.area[locale]}</h3>
-                    <p className="mt-2 text-sm text-muted-foreground">{cap.summary[locale]}</p>
-                    {cap.tags && cap.tags.length > 0 && (
-                      <div className="mt-4 flex flex-wrap gap-2">
-                        {cap.tags.map((tag, j) => (
-                          <Tag key={j} variant="outline" size="sm">
-                            {tag}
-                          </Tag>
-                        ))}
-                      </div>
-                    )}
-                    {cap.evidence && (
-                      <p className="mt-auto pt-4 text-xs text-muted-foreground">
-                        {locale === 'zh' ? '支撑：' : 'Evidence: '}
-                        {cap.evidence[locale]}
-                      </p>
-                    )}
-                  </CardContent>
-                </Card>
+                <div key={i} className="border-t border-border pt-5">
+                  <span className="font-mono text-[0.7rem] tracking-wider text-academic-gold">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <h3 className="mt-2 font-sans text-[1.05rem] font-semibold tracking-normal text-foreground">
+                    {cap.area[locale]}
+                  </h3>
+                  <p className="mt-2.5 text-[0.9rem] leading-[1.85] text-muted-foreground">
+                    {cap.summary[locale]}
+                  </p>
+                  {cap.tags && cap.tags.length > 0 && (
+                    <div className="mt-4 flex flex-wrap gap-1.5">
+                      {cap.tags.map((tag, j) => (
+                        <Tag key={j} variant="default" size="sm">
+                          {tag}
+                        </Tag>
+                      ))}
+                    </div>
+                  )}
+                  {cap.evidence && (
+                    <p className="mt-4 border-l-2 border-academic-gold/50 pl-3 text-[0.78rem] leading-relaxed text-muted-foreground">
+                      <span className="font-medium text-foreground/80">{t.evidence} · </span>
+                      {cap.evidence[locale]}
+                    </p>
+                  )}
+                </div>
               ))}
             </div>
           </Container>
@@ -221,79 +279,62 @@ export function AboutPageContent({ locale, about, projects }: AboutPageContentPr
       )}
 
       {/* Education & Experience */}
-      {(about?.education?.length || about?.experience?.length) && (
+      {((about?.education?.length ?? 0) > 0 || (about?.experience?.length ?? 0) > 0) && (
         <Section variant="bordered">
           <Container size="xl">
-            <div className="grid gap-12 md:grid-cols-2">
-              {about?.education?.length && (
-                <div>
-                  <h3 className="mb-6 text-xl font-semibold flex items-center gap-2">
-                    <Icon icon={GraduationCap} className="h-5 w-5 text-primary" />
-                    {t.education}
-                  </h3>
-                  <dl className="space-y-6">
-                    {about.education.map((edu, i) => (
-                      <div key={i} className="border-l-2 border-primary/20 pl-6 pb-6 last:pb-0">
-                        <dt className="font-medium">{edu.degree[locale]}</dt>
-                        <dd className="text-muted-foreground">{edu.institution[locale]}</dd>
-                        <dd className="text-sm text-muted-foreground">{edu.year}</dd>
-                        {edu.description?.[locale] && (
-                          <dd className="mt-2 text-sm">{edu.description[locale]}</dd>
-                        )}
-                      </div>
-                    ))}
-                  </dl>
-                </div>
-              )}
+            <SectionHeader index="03 / Education & Experience" title={t.educationExperience} />
 
-              {about?.experience?.length && (
+            {about?.education && about.education.length > 0 && (
+              <div className={about?.experience?.length ? 'mb-11' : ''}>
+                <h3 className="eyebrow mb-5 text-[0.64rem]">{t.education}</h3>
                 <div>
-                  <h3 className="mb-6 text-xl font-semibold flex items-center gap-2">
-                    <Icon icon={Briefcase} className="h-5 w-5 text-primary" />
-                    {t.experience}
-                  </h3>
-                  <dl className="space-y-6">
-                    {about.experience.map((exp, i) => (
-                      <div key={i} className="border-l-2 border-primary/20 pl-6 pb-6 last:pb-0">
-                        <dt className="font-medium">{exp.title[locale]}</dt>
-                        <dd className="text-muted-foreground">{exp.institution[locale]}</dd>
-                        <dd className="text-sm text-muted-foreground">{exp.period}</dd>
-                        {exp.description?.[locale] && (
-                          <dd className="mt-2 text-sm">{exp.description[locale]}</dd>
-                        )}
-                      </div>
-                    ))}
-                  </dl>
+                  {about.education.map((edu, i) => (
+                    <TimelineRow
+                      key={i}
+                      period={edu.year}
+                      title={edu.degree[locale]}
+                      subtitle={edu.institution[locale]}
+                      description={edu.description?.[locale]}
+                    />
+                  ))}
                 </div>
-              )}
-            </div>
+              </div>
+            )}
+
+            {about?.experience && about.experience.length > 0 && (
+              <div>
+                <h3 className="eyebrow mb-5 text-[0.64rem]">{t.experience}</h3>
+                <div>
+                  {about.experience.map((exp, i) => (
+                    <TimelineRow
+                      key={i}
+                      period={exp.period}
+                      title={exp.title[locale]}
+                      subtitle={exp.institution[locale]}
+                      description={exp.description?.[locale]}
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
           </Container>
         </Section>
       )}
 
-      {/* Awards */}
-      {about?.awards?.length && (
-        <Section>
+      {/* Honors */}
+      {about?.awards && about.awards.length > 0 && (
+        <Section variant="bordered">
           <Container size="xl">
-            <SectionHeader title={t.awards} />
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <SectionHeader index="04 / Honors & Research" title={t.awards} />
+            <div>
               {about.awards.map((award, i) => (
-                <Card key={i} className="border-primary/10">
-                  <CardContent className="pt-6">
-                    <div className="flex items-start gap-4">
-                      <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
-                        <Icon icon={Award} className="h-6 w-6 text-primary" />
-                      </div>
-                      <div>
-                        <h4 className="font-medium">{award.title[locale]}</h4>
-                        <p className="text-sm text-muted-foreground">{award.year}</p>
-                        {award.description?.[locale] && (
-                          <p className="mt-1 text-sm">{award.description[locale]}</p>
-                        )}
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
+                <TimelineRow
+                  key={i}
+                  period={String(award.year)}
+                  title={award.title[locale]}
+                  subtitle=""
+                  description={award.description?.[locale]}
+                />
               ))}
             </div>
           </Container>
@@ -302,20 +343,19 @@ export function AboutPageContent({ locale, about, projects }: AboutPageContentPr
 
       {/* Selected Projects */}
       {projects.length > 0 && (
-        <Section>
+        <Section variant="bordered">
           <Container size="xl">
             <SectionHeader
+              index="05 / Selected Projects"
               title={t.selectedProjects}
               action={
-                <Link
-                  href={`/${locale}/projects`}
-                  className="text-sm font-medium text-primary hover:underline"
-                >
-                  {t.viewAll} →
+                <Link href={`/${locale}/projects`} className="link-arrow">
+                  {t.viewAll}
+                  <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               }
             />
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid gap-5 md:grid-cols-2">
               {projects.map(project => (
                 <ProjectCard key={project.slug} project={project} locale={locale} />
               ))}
@@ -326,40 +366,43 @@ export function AboutPageContent({ locale, about, projects }: AboutPageContentPr
 
       {/* Learning Path */}
       {about?.learningPath && about.learningPath.length > 0 && (
-        <Section variant="muted">
-          <Container size="lg">
-            <SectionHeader title={t.learningPath} />
-            <div className="space-y-4">
+        <Section variant="bordered">
+          <Container size="xl">
+            <SectionHeader index="06 / Learning Path" title={t.learningPath} />
+            <div className="border-t border-border/70">
               {about.learningPath.map((stage, i) => (
-                <Card key={i}>
-                  <CardContent className="p-5">
-                    <div className="flex items-start gap-4">
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary">
-                        {i + 1}
-                      </span>
-                      <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                          <h3 className="font-semibold">{stage.stage[locale]}</h3>
-                          {stage.period && (
-                            <span className="text-sm text-muted-foreground">{stage.period}</span>
-                          )}
-                        </div>
-                        <p className="mt-1.5 text-sm text-muted-foreground">
-                          {stage.summary[locale]}
-                        </p>
-                        {stage.tags && stage.tags.length > 0 && (
-                          <div className="mt-3 flex flex-wrap gap-2">
-                            {stage.tags.map((tag, j) => (
-                              <Tag key={j} variant="outline" size="sm">
-                                {tag}
-                              </Tag>
-                            ))}
-                          </div>
-                        )}
-                      </div>
+                <div
+                  key={i}
+                  className="grid gap-2 border-b border-border/70 py-6 last:border-b-0 sm:grid-cols-[3rem_1fr] sm:gap-6"
+                >
+                  <span className="font-mono text-[0.7rem] tracking-wider text-academic-gold sm:pt-1">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <div>
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                      <h3 className="font-sans text-[1rem] font-semibold tracking-normal text-foreground">
+                        {stage.stage[locale]}
+                      </h3>
+                      {stage.period && (
+                        <span className="font-mono text-[0.7rem] tracking-wide text-muted-foreground">
+                          {stage.period}
+                        </span>
+                      )}
                     </div>
-                  </CardContent>
-                </Card>
+                    <p className="mt-2 max-w-[760px] text-[0.88rem] leading-[1.85] text-muted-foreground">
+                      {stage.summary[locale]}
+                    </p>
+                    {stage.tags && stage.tags.length > 0 && (
+                      <div className="mt-3 flex flex-wrap gap-1.5">
+                        {stage.tags.map((tag, j) => (
+                          <Tag key={j} variant="default" size="sm">
+                            {tag}
+                          </Tag>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
               ))}
             </div>
           </Container>

@@ -18,6 +18,8 @@ export interface SiteConfig {
   avatar: string;
   affiliation: Record<Locale, string>;
   position: Record<Locale, string>;
+  intro: Record<Locale, string>;
+  highlights: Record<Locale, Array<{ label: string; value: string }>>;
   researchInterests: Record<Locale, string[]>;
 }
 
@@ -48,6 +50,24 @@ export const siteConfig: SiteConfig = {
   position: {
     zh: '本科生（2025 级）· AI 应用 / 大模型 Agent 工程方向',
     en: 'Undergraduate (Class of 2025) · AI Applications & LLM Agent Engineering',
+  },
+  intro: {
+    zh: '关注大模型 Agent 的应用工程与可信约束——把模型接进真实系统，并为它设计边界、约束与人工终审点。',
+    en: 'Working on LLM-agent application engineering and trustworthy constraints — putting models into real systems with explicit boundaries, guardrails and human sign-off.',
+  },
+  highlights: {
+    zh: [
+      { label: '学业成绩', value: 'GPA 4.28 / 5.0' },
+      { label: '竞赛', value: 'CUMCM 2026 江苏赛区一等奖' },
+      { label: '科研', value: '发明专利第三发明人（已提交）' },
+      { label: '实习', value: '星环科技 · 量化研究员' },
+    ],
+    en: [
+      { label: 'Academic', value: 'GPA 4.28 / 5.0' },
+      { label: 'Competition', value: 'CUMCM 2026, First Prize (Jiangsu)' },
+      { label: 'Research', value: '3rd inventor, filed patent' },
+      { label: 'Internship', value: 'Transwarp · Quant Researcher' },
+    ],
   },
   researchInterests: {
     zh: ['大模型 Agent', 'LLM 应用工程', 'AI 可信与不确定性约束', '计算几何与路径规划', '机器学习', '数据分析'],
